@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works | BookLoop</title>
+<style>
+:root {
+  --red: #7b2027;
+  --yellow: #f2c94c;
+  --cream: #f8f3e9;
+  --ink: #332b25;
+  --muted: #81776d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+header {
+  background: var(--red);
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.logo {
+  color: var(--yellow);
+  font-size: 30px;
+  font-weight: bold;
+}
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+}
+nav a:hover { color: var(--yellow); }
+.hero {
+  text-align: center;
+  padding: 65px 20px 35px;
+}
+.hero h1 {
+  color: var(--red);
+  font-size: 42px;
+  margin: 0 0 15px;
+}
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 20px 25px 65px;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.step {
+  background: white;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+.number {
+  background: var(--yellow);
+  color: var(--red);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+.step h2 {
+  color: var(--red);
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+.step p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0;
+}
+.note {
+  background: #f4e8bd;
+  border-left: 5px solid var(--yellow);
+  padding: 22px;
+  margin-top: 35px;
+  line-height: 1.7;
+}
+.closing {
+  text-align: center;
+  padding: 45px 20px;
+  background: var(--red);
+  color: white;
+}
+.closing h2 {
+  color: var(--yellow);
+  font-size: 29px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 750px) {
+  .steps { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 32px; }
+  header { justify-content: center; }
+  nav { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BookLoop</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="browse.html">Browse Books</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="about.html">Our Story</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>How BookLoop Works</h1>
+  <p>Good books deserve another reader.<br>
+  Sharing them is simple.</p>
+</section>
+
+<main class="container">
+  <section class="steps">
+
+    <article class="step">
+      <div class="number">1</div>
+      <h2>Join BookLoop</h2>
+      <p>Become a member of our reading community. Membership helps keep BookLoop running and supports the sharing of books.</p>
+    </article>
+
+    <article class="step">
+      <div class="number">2</div>
+      <h2>List Your Books</h2>
+      <p>Start by listing at least three paperback books that you are happy to pass on to another reader.</p>
+    </article>
+
+    <article class="step">
+      <div class="number">3</div>
+      <h2>Find a Book</h2>
+      <p>Browse the collection, explore different genres and discover your next favourite read.</p>
+    </article>
+
+    <article class="step">
+      <div class="number">4</div>
+      <h2>Request a Book</h2>
+      <p>Found something you like? Request the book from the member offering it.</p>
+    </article>
+
+    <article class="step">
+      <div class="number">5</div>
+      <h2>Pay the Postage</h2>
+      <p>The book itself is free. The recipient pays the postage needed to get the book delivered.</p>
+    </article>
+
+    <article class="step">
+      <div class="number">6</div>
+      <h2>Enjoy and Share</h2>
+      <p>Enjoy your new read. When you are ready, list books of your own and give another reader the same opportunity.</p>
+    </article>
+
+  </section>
+
+  <div class="note">
+    <strong>The BookLoop promise</strong><br>
+    We believe books should be read, enjoyed and passed on.
+    Our aim is to make sharing second-hand books simple,
+    affordable and rewarding.
+  </div>
+</main>
+
+<section class="closing">
+  <h2>Every book deserves another reader.</h2>
+  <p>Read More. Spend Less. Share More.</p>
+</section>
+
+<footer>
+  BookLoop &copy; 2026. A community built around sharing books.
+</footer>
+
+</body>
+</html>
