@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse Books | BookLoop</title>
+
+<style>
+:root {
+    --red: #7b2027;
+    --dark-red: #5d171d;
+    --yellow: #f2c94c;
+    --cream: #f8f3e9;
+    --paper: #fffdf8;
+    --ink: #332b25;
+    --muted: #81776d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+header {
+    background: var(--red);
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--yellow);
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: var(--yellow);
+}
+
+.intro {
+    text-align: center;
+    padding: 48px 20px 30px;
+}
+
+.intro h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 0 0 12px;
+    color: var(--red);
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 0;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 15px 25px 65px;
+}
+
+.search-panel {
+    background: var(--paper);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 3px 14px rgba(50, 35, 20, 0.07);
+    margin-bottom: 38px;
+}
+
+.search-panel h2 {
+    margin: 0 0 18px;
+    color: var(--red);
+    font-size: 21px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8cfc0;
+    border-radius: 5px;
+    background: white;
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--yellow);
+    border-color: var(--red);
+}
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.results-heading h2 {
+    color: var(--red);
+    font-size: 25px;
+    margin: 0;
+}
+
+#resultCount {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.book-card {
+    background: var(--paper);
+    border-radius: 7px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(50, 35, 20, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(50, 35, 20, 0.13);
+}
+
+.book-cover {
+    height: 225px;
+    background: #e9e0d2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.book-info {
+    padding: 15px;
+}
+
+.book-info h3 {
+    color: var(--red);
+    font-size: 17px;
+    line-height: 1.3;
+    margin: 0 0 7px;
+}
+
+.author {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 13px;
+}
+
+.book-detail {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #665d53;
+    margin: 7px 0;
+}
+
+.book-tag {
+    display: inline-block;
+    background: #f3e8c8;
+    color: #765719;
+    padding: 5px 8px;
+    border-radius: 3px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.empty-message {
+    display: none;
+    text-align: center;
+    padding: 45px 15px;
+    color: var(--muted);
+    background: var(--paper);
+    border-radius: 7px;
+}
+
+footer {
+    background: var(--dark-red);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+}
+
+footer span {
+    color: var(--yellow);
+}
+
+@media (max-width: 950px) {
+    .book-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .book-cover {
+        height: 190px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="index.html">BookLoop</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse Books</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#our-story">Our Story</a>
+        <a href="#">Sign In</a>
+    </nav>
+</header>
+
+<section class="intro">
+    <h1>Find your next favourite book.</h1>
+    <p>Every book deserves another reader.</p>
+</section>
+
+<main class="container">
+
+    <section class="search-panel">
+        <h2>Find a book</h2>
+
+        <div class="filters">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search by book title or author..."
+                aria-label="Search by book title or author"
+            >
+
+            <select id="genreFilter" aria-label="Filter by genre">
+                <option value="">All genres</option>
+                <option value="crime">Crime</option>
+                <option value="thriller">Thriller</option>
+                <option value="fantasy">Fantasy</option>
+                <option value="fiction">Fiction</option>
+            </select>
+
+            <select id="conditionFilter" aria-label="Filter by condition">
+                <option value="">All conditions</option>
+                <option value="good">Good</option>
+                <option value="very good">Very good</option>
+                <option value="like new">Like new</option>
+            </select>
+        </div>
+    </section>
+
+    <div class="results-heading">
+        <h2>Browse our books</h2>
+        <span id="resultCount">5 books shown</span>
+    </div>
+
+    <section class="book-grid" id="bookGrid">
+
+        <article class="book-card"
+            data-title="the thursday murder club"
+            data-author="richard osman"
+            data-genre="crime fiction"
+            data-condition="good">
+            <div class="book-cover">
+                <img src="01-thursday-murder-club.jpg"
+                     alt="The Thursday Murder Club book cover">
+            </div>
+            <div class="book-info">
+                <h3>The Thursday Murder Club</h3>
+                <p class="author">Richard Osman</p>
+                <p class="book-detail">Genre: Crime</p>
+                <p class="book-detail">Condition: Good</p>
+                <span class="book-tag">Demo listing</span>
+            </div>
+        </article>
+
+        <article class="book-card"
+            data-title="the waiting"
+            data-author="michael connelly"
+            data-genre="crime thriller"
+            data-condition="very good">
+            <div class="book-cover">
+                <img src="02-the-waiting.jpg"
+                     alt="The Waiting book cover">
+            </div>
+            <div class="book-info">
+                <h3>The Waiting</h3>
+                <p class="author">Michael Connelly</p>
+                <p class="book-detail">Genre: Crime / Thriller</p>
+                <p class="book-detail">Condition: Very good</p>
+                <span class="book-tag">Demo listing</span>
+            </div>
+        </article>
+
+        <article class="book-card"
+            data-title="half wild"
+            data-author="sally green"
+            data-genre="fantasy fiction"
+            data-condition="good">
+            <div class="book-cover">
+                <img src="03-half-wild.jpg"
+                     alt="Half Wild book cover">
+            </div>
+            <div class="book-info">
+                <h3>Half Wild</h3>
+                <p class="author">Sally Green</p>
+                <p class="book-detail">Genre: Fantasy</p>
+                <p class="book-detail">Condition: Good</p>
+                <span class="book-tag">Demo listing</span>
+            </div>
+        </article>
+
+        <article class="book-card"
+            data-title="american sniper"
+            data-author="chris kyle"
+            data-genre="biography nonfiction"
+            data-condition="very good">
+            <div class="book-cover">
+                <img src="04-american-sniper.jpg"
+                     alt="American Sniper book cover">
+            </div>
+            <div class="book-info">
+                <h3>American Sniper</h3>
+                <p class="author">Chris Kyle</p>
+                <p class="book-detail">Genre: Biography</p>
+                <p class="book-detail">Condition: Very good</p>
+                <span class="book-tag">Demo listing</span>
+            </div>
+        </article>
+
+        <article class="book-card"
+            data-title="kill the father"
+            data-author="sandrone dazieri"
+            data-genre="crime thriller"
+            data-condition="like new">
+            <div class="book-cover">
+                <img src="05-kill-the-father.jpg"
+                     alt="Kill the Father book cover">
+            </div>
+            <div class="book-info">
+                <h3>Kill the Father</h3>
+                <p class="author">Sandrone Dazieri</p>
+                <p class="book-detail">Genre: Crime / Thriller</p>
+                <p class="book-detail">Condition: Like new</p>
+                <span class="book-tag">Demo listing</span>
+            </div>
+        </article>
+
+    </section>
+
+    <div class="empty-message" id="emptyMessage">
+        <h3>No books found</h3>
+        <p>Try changing your search or filters.</p>
+    </div>
+
+</main>
+
+<footer>
+    <p><span>BookLoop</span> — Every book deserves another reader.</p>
+</footer>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const genreFilter = document.getElementById("genreFilter");
+const conditionFilter = document.getElementById("conditionFilter");
+const bookCards = document.querySelectorAll(".book-card");
+const resultCount = document.getElementById("resultCount");
+const emptyMessage = document.getElementById("emptyMessage");
+
+function filterBooks() {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const selectedGenre = genreFilter.value.toLowerCase();
+    const selectedCondition = conditionFilter.value.toLowerCase();
+
+    let visibleBooks = 0;
+
+    bookCards.forEach(card => {
+        const title = card.dataset.title;
+        const author = card.dataset.author;
+        const genre = card.dataset.genre;
+        const condition = card.dataset.condition;
+
+        const matchesSearch =
+            title.includes(searchTerm) ||
+            author.includes(searchTerm);
+
+        const matchesGenre =
+            !selectedGenre || genre.includes(selectedGenre);
+
+        const matchesCondition =
+            !selectedCondition || condition === selectedCondition;
+
+        const isVisible =
+            matchesSearch && matchesGenre && matchesCondition;
+
+        card.style.display = isVisible ? "" : "none";
+
+        if (isVisible) {
+            visibleBooks++;
+        }
+    });
+
+    resultCount.textContent =
+        visibleBooks + (visibleBooks === 1 ? " book shown" : " books shown");
+
+    emptyMessage.style.display =
+        visibleBooks === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterBooks);
+genreFilter.addEventListener("change", filterBooks);
+conditionFilter.addEventListener("change", filterBooks);
+</script>
+
+</body>
+</html>
