@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Members | BookLoop</title>
+
+<style>
+:root {
+    --red: #7b2027;
+    --yellow: #f2c94c;
+    --cream: #f8f3e9;
+    --paper: #fffdf8;
+    --ink: #332b25;
+    --muted: #81776d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+header {
+    background: var(--red);
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    color: var(--yellow);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 13px;
+}
+
+nav a:hover { color: var(--yellow); }
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 45px;
+}
+
+.hero h1 {
+    color: var(--red);
+    font-size: 38px;
+    margin: 0 0 14px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.page {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.intro, .hero-card, .steps {
+    background: var(--paper);
+    padding: 30px;
+    border-radius: 9px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--red);
+    margin-top: 0;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.step {
+    padding: 15px;
+    border-left: 4px solid var(--yellow);
+}
+
+.step h3 { color: var(--red); }
+
+.hero-card {
+    text-align: center;
+    background: #f3e8ce;
+}
+
+.hero-symbol {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: var(--red);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .steps { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+    nav a { margin-left: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">BookLoop</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse Books</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="about.html">Our Story</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Meet Our Hero Members</h1>
+    <p>Recognising the people who help good books find new readers.</p>
+</section>
+
+<main class="page">
+
+    <section class="intro">
+        <h2>What is a Hero Member?</h2>
+        <p>
+            BookLoop is built on trust and generosity.
+            Some members go the extra mile by regularly sharing
+            books and providing a reliable experience for others.
+        </p>
+        <p>
+            Our Hero Members are recognised for their positive
+            contribution to the BookLoop community.
+        </p>
+    </section>
+
+    <section class="steps">
+        <div class="step">
+            <h3>1. Share Books</h3>
+            <p>Regularly list books and make them available to other readers.</p>
+        </div>
+
+        <div class="step">
+            <h3>2. Build Your Reputation</h3>
+            <p>Complete exchanges and receive positive member ratings.</p>
+        </div>
+
+        <div class="step">
+            <h3>3. Earn Recognition</h3>
+            <p>Qualifying members can receive a BookLoop Hero badge.</p>
+        </div>
+
+        <div class="step">
+            <h3>4. Keep Sharing</h3>
+            <p>Continue helping books find new homes and readers.</p>
+        </div>
+    </section>
+
+    <section class="hero-card">
+        <div class="hero-symbol">★</div>
+        <h2>The BookLoop Hero</h2>
+        <p>
+            A mark of recognition for members who demonstrate
+            a consistent record of sharing and positive exchanges.
+        </p>
+    </section>
+
+    <section class="intro">
+        <h2>A Thank-You Between Members</h2>
+        <p>
+            Hero Members may choose to offer a small,
+            optional thank-you arrangement when sharing a book.
+        </p>
+        <p>
+            Any such arrangement is directly between members.
+            BookLoop does not collect a contribution or take
+            commission from it.
+        </p>
+        <p>
+            Taking part is entirely optional. The Hero badge
+            recognises a member's track record; it is not a
+            guarantee of any individual exchange.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    BookLoop — Every book deserves another reader.
+</footer>
+
+</body>
+</html>
