@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Waiting | BookLoop</title>
+
+<style>
+:root {
+    --red: #7b2027;
+    --dark-red: #5d171d;
+    --yellow: #f2c94c;
+    --cream: #f8f3e9;
+    --paper: #fffdf8;
+    --ink: #332b25;
+    --muted: #81776d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+header {
+    background: var(--red);
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--yellow);
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: var(--yellow);
+}
+
+.page {
+    max-width: 1050px;
+    margin: 45px auto 65px;
+    padding: 0 25px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--red);
+    text-decoration: none;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.book-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.cover-panel {
+    background: #e9e0d2;
+    border-radius: 8px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(50, 35, 20, 0.08);
+}
+
+.cover-panel img {
+    width: 100%;
+    max-height: 490px;
+    object-fit: contain;
+}
+
+.book-info {
+    padding-top: 5px;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    color: var(--red);
+    font-size: 38px;
+    line-height: 1.15;
+    margin: 12px 0 8px;
+}
+
+.author {
+    color: var(--muted);
+    font-size: 20px;
+    margin: 0 0 24px;
+}
+
+.status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tag {
+    background: #f3e8c8;
+    color: #765719;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+.description {
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.details {
+    border-top: 1px solid #ded5c7;
+    border-bottom: 1px solid #ded5c7;
+    padding: 18px 0;
+    margin-bottom: 25px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 8px 0;
+    font-size: 15px;
+}
+
+.detail-row span:first-child {
+    color: var(--muted);
+}
+
+.detail-row span:last-child {
+    text-align: right;
+}
+
+.member-panel {
+    background: var(--paper);
+    border-radius: 7px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(50, 35, 20, 0.06);
+}
+
+.member-panel h2 {
+    color: var(--red);
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+.member-name {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.member-detail {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 6px 0;
+}
+
+.request-button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 5px;
+    background: var(--red);
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.request-button:hover {
+    background: var(--dark-red);
+}
+
+.postage-note {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 13px;
+}
+
+.demo-note {
+    background: #f3e8c8;
+    border-left: 4px solid var(--yellow);
+    padding: 13px 15px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #66532b;
+    margin-top: 20px;
+}
+
+footer {
+    background: var(--dark-red);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+}
+
+footer span {
+    color: var(--yellow);
+}
+
+@media (max-width: 750px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .book-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .cover-panel {
+        max-width: 350px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="index.html">BookLoop</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse Books</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#our-story">Our Story</a>
+        <a href="#">Sign In</a>
+    </nav>
+</header>
+
+<main class="page">
+
+    <a class="back-link" href="browse.html">
+        &larr; Back to Browse Books
+    </a>
+
+    <section class="book-layout">
+
+        <div class="cover-panel">
+    <img src="02-the-waiting.jpg" alt="The Waiting">
+</div>
+
+        <div class="book-info">
+
+            <p class="eyebrow">BookLoop Book Listing</p>
+
+           <h1>The Waiting</h1>
+
+            <p class="author">Michael Connelly</p>
+
+            <div class="status">
+                <span class="tag">Crime Fiction</span>
+                <span class="tag">Good Condition</span>
+            </div>
+
+            <div class="description">
+                <p>
+    Detective Renée Ballard investigates a cold case involving a young
+    woman who disappeared years ago. A DNA breakthrough offers a new
+    lead, but the investigation reveals unexpected complications.
+</p>
+
+<p>
+    A gripping crime thriller from Michael Connelly, combining
+    forensic investigation, suspense and determined detective work.
+</p>
+            </div>
+
+            <div class="details">
+
+                <div class="detail-row">
+                    <span>Book condition</span>
+                    <span>Good</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Format</span>
+                    <span>Paperback</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Genre</span>
+                    <span>Crime Fiction</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Book price</span>
+                    <span>Free</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Postage</span>
+                    <span>Paid by recipient</span>
+                </div>
+
+            </div>
+
+            <div class="member-panel">
+                <h2>Member offering this book</h2>
+
+                <p class="member-name">Example BookLoop Member</p>
+
+                <p class="member-detail">Location: Dublin, Ireland</p>
+
+                <p class="member-detail">
+                    Member rating: Not yet verified
+                </p>
+
+                <p class="member-detail">
+                    Member status: Demonstration listing
+                </p>
+            </div>
+
+            <button class="request-button" onclick="showDemoMessage()">
+                Request This Book
+            </button>
+
+            <p class="postage-note">
+                The book is free. The recipient pays the postage.
+            </p>
+
+            <div class="demo-note">
+                DEMONSTRATION PAGE: This is a sample listing.
+                The request button does not yet send a real request
+                or arrange a book exchange.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p><span>BookLoop</span> — Every book deserves another reader.</p>
+</footer>
+
+<script>
+function showDemoMessage() {
+    alert(
+        "Thank you for your interest! The BookLoop request system is coming soon."
+    );
+}
+</script>
+
+</body>
+</html>
