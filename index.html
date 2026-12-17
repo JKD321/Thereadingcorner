@@ -268,10 +268,10 @@ footer {
 <section class="intro">
   <h1>Find your next<br>favourite book.</h1>
   <p>Discover books, read them and pass them on.</p>
-  <div class="search">
-    <input type="text" placeholder="Search by title, author or genre...">
-    <button onclick="alert('Book search is coming soon!')">Search</button>
-  </div>
+ <form class="search" onsubmit="window.location.href='browse.html?search='+encodeURIComponent(this.querySelector('input').value); return false;">
+    <input type="text" placeholder="Search by title, author or genre..." required>
+    <button type="submit">Search</button>
+</form>
 </section>
 
 <section class="books-section" id="books">
