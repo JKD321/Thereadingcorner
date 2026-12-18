@@ -268,27 +268,76 @@ footer {
     font-size: 14px;
   }
 }
+  
+/* Mobile navigation */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  header nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 20px;
+  }
+
+  header nav.open {
+    display: flex;
+  }
+
+  header nav a {
+    display: block;
+  }
+}
+
 </style>
 
   
 </head>
 
 <body>
-
+  
 <header>
   <div>
     <div class="logo">Book<span>Loop</span></div>
     <div class="tagline">Every book deserves another reader.</div>
   </div>
-<nav>
-  <a href="index.html">Home</a>
-  <a href="browse.html">Browse Books</a>
-  <a href="how-it-works.html">How It Works</a>
-  <a href="heroes.html">Heroes</a>
-  <a href="about.html">Our Story</a>
-  <a href="pricing.html">Pricing</a>
-  <a href="#">Sign In</a>
-</nav>
+
+  <button class="menu-toggle"
+          onclick="toggleMenu()"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="main-nav">
+    ☰
+  </button>
+
+  <nav id="main-nav">
+    <a href="index.html">Home</a>
+    <a href="browse.html">Browse Books</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="heroes.html">Heroes</a>
+    <a href="about.html">Our Story</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="#">Sign In</a>
+  </nav>
+</header>
+
 </header>
 
 <section class="intro">
@@ -343,6 +392,18 @@ footer {
 <footer>
   BookLoop · Every book deserves another reader.
 </footer>
+
+<script>
+function toggleMenu() {
+  const nav = document.getElementById('main-nav');
+  const button = document.querySelector('.menu-toggle');
+
+  nav.classList.toggle('open');
+
+  const isOpen = nav.classList.contains('open');
+  button.setAttribute('aria-expanded', isOpen);
+}
+</script>
 
 </body>
 </html>
