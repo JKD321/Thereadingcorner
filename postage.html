@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Postage Guide | BookLoop</title>
+<style>
+:root {
+    --red: #79272b;
+    --yellow: #f5d65c;
+    --cream: #f6f0e5;
+    --paper: #fffdf8;
+    --text: #594d42;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+header {
+    background: var(--red);
+    color: white;
+    padding: 24px 5%;
+    text-align: center;
+}
+.logo {
+    color: var(--yellow);
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: bold;
+    text-decoration: none;
+}
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 16px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+nav a:hover { color: var(--yellow); }
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 55px 24px;
+}
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    color: var(--red);
+}
+h1 {
+    font-size: clamp(38px, 6vw, 58px);
+    line-height: 1.1;
+    margin: 0 0 14px;
+}
+.intro {
+    text-align: center;
+    margin-bottom: 42px;
+}
+.intro p {
+    font-size: 19px;
+    max-width: 680px;
+    margin: 12px auto;
+}
+.hero-image {
+    width: 100%;
+    max-height: 270px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+h2 {
+    font-size: 30px;
+    margin-top: 42px;
+}
+.rates {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+.rate-card {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(50,35,20,.06);
+}
+.rate-card h3 {
+    font-size: 22px;
+    margin: 0;
+}
+.price {
+    color: var(--red);
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+.note {
+    background: #eee4d2;
+    border-left: 5px solid var(--yellow);
+    padding: 18px 22px;
+    border-radius: 6px;
+    margin: 24px 0;
+}
+.steps {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 24px 30px;
+}
+.steps li { margin: 12px 0; }
+.official-link {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 12px;
+}
+footer {
+    background: #511c20;
+    color: white;
+    text-align: center;
+    padding: 38px 20px;
+    font-family: Georgia, serif;
+    font-size: 20px;
+}
+footer span { color: var(--yellow); }
+@media (max-width: 650px) {
+    header { padding: 20px 14px; }
+    .logo { font-size: 32px; }
+    nav { gap: 10px 15px; }
+    nav a { font-size: 14px; }
+    main { padding: 38px 18px; }
+    .rates { grid-template-columns: 1fr; }
+    h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a class="logo" href="index.html">BookLoop</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse Books</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="heroes.html">Heroes</a>
+        <a href="about.html">Our Story</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="postage.html">Postage Guide</a>
+    </nav>
+</header>
+
+<main>
+    <section class="intro">
+        <h1>Postage made simple.</h1>
+        <p><strong>Good books travel. You only pay the postage.</strong></p>
+        <p>Sending a book to its next reader? Here's a guide to An Post Standard Post prices within Ireland.</p>
+    </section>
+
+    <h2>Irish standard postage rates</h2>
+    <p>These are the published An Post rates. The correct price depends on the packed weight, dimensions and postal category.</p>
+
+    <section class="rates">
+        <div class="rate-card">
+            <h3>Large Envelope</h3>
+            <div class="price">€3.50</div>
+            <p>Up to 500g.</p>
+            <p>Must meet An Post's large-envelope size and thickness limits, including a maximum thickness of 25mm.</p>
+        </div>
+
+        <div class="rate-card">
+            <h3>Packet</h3>
+            <div class="price">€5.50</div>
+            <p>Up to 250g.</p>
+            <p>For items that meet the packet format and weight requirements.</p>
+        </div>
+
+        <div class="rate-card">
+            <h3>Packet</h3>
+            <div class="price">€7.00</div>
+            <p>Over 250g up to 500g.</p>
+            <p>For heavier paperback packages.</p>
+        </div>
+
+        <div class="rate-card">
+            <h3>Packet</h3>
+            <div class="price">€9.00</div>
+            <p>Over 500g up to 2kg.</p>
+            <p>Useful for heavier books or multiple-book packages.</p>
+        </div>
+    </section>
+
+    <div class="note">
+        <strong>Important:</strong> A book does not automatically qualify for the Large Envelope rate just because it weighs less than 500g. Its packaging, dimensions and thickness must also meet An Post's requirements.
+    </div>
+
+    <h2>How to calculate your postage</h2>
+    <div class="steps">
+        <ol>
+            <li><strong>Pack your book.</strong> Use a suitable envelope or protective book mailer.</li>
+            <li><strong>Weigh the package.</strong> Include the book and all packaging.</li>
+            <li><strong>Measure the package.</strong> Check its thickness and dimensions.</li>
+            <li><strong>Check the postal category.</strong> Use An Post's guide to confirm the correct rate before sending.</li>
+        </ol>
+    </div>
+
+    <h2>Check the latest An Post prices</h2>
+    <p>Postal prices and requirements can change. Always confirm the final price before sending your book.</p>
+    <a class="official-link" href="https://www.anpost.com/Post-Parcels/Sending/Postal-Rates/Standard-Post" target="_blank">Visit An Post Standard Post</a>
+
+    <div class="note">
+        <strong>BookLoop reminder:</strong> The recipient pays the postage. The book itself is shared freely between members.
+    </div>
+</main>
+
+<footer>
+    <span>BookLoop</span> — Every book deserves another reader.
+</footer>
+
+</body>
+</html>
