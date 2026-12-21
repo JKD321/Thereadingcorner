@@ -244,10 +244,17 @@ footer span {
         text-align: center;
     }
 
-    nav {
-        justify-content: center;
-        gap: 14px;
-    }
+   nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+nav.open {
+    display: flex;
+}
 
     .filters {
         grid-template-columns: 1fr;
