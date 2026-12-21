@@ -135,13 +135,40 @@ footer {
 }
 footer span { color: var(--yellow); }
 @media (max-width: 650px) {
-    header { padding: 20px 14px; }
-    .logo { font-size: 32px; }
-    nav { gap: 10px 15px; }
-    nav a { font-size: 14px; }
-    main { padding: 38px 18px; }
-    .rates { grid-template-columns: 1fr; }
-    h2 { font-size: 26px; }
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    main {
+        padding: 38px 18px;
+    }
+
+    .rates {
+        grid-template-columns: 1fr;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
 }
 </style>
 </head>
@@ -149,7 +176,14 @@ footer span { color: var(--yellow); }
 
 <header>
     <a class="logo" href="index.html">BookLoop</a>
-    <nav>
+    <button class="menu-toggle"
+    onclick="toggleMenu()"
+    aria-label="Toggle navigation"
+    aria-expanded="false"
+    aria-controls="main-nav">
+    ☰
+</button>
+   <nav id="main-nav">
         <a href="index.html">Home</a>
         <a href="browse.html">Browse Books</a>
         <a href="how-it-works.html">How It Works</a>
@@ -226,6 +260,11 @@ footer span { color: var(--yellow); }
 <footer>
     <span>BookLoop</span> — Every book deserves another reader.
 </footer>
-
+<script>
+function toggleMenu() {
+    const nav = document.getElementById("main-nav");
+    nav.classList.toggle("open");
+}
+</script>
 </body>
 </html>
