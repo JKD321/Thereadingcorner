@@ -70,19 +70,60 @@ footer {
   h1 { font-size: 30px; }
   .price-card { padding: 25px 20px; }
 }
+
+  .menu-toggle {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        margin: 0;
+    }
+}
 </style>
 </head>
 <body>
 
 <header>
-  <a class="logo" href="index.html">BookLoop</a>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="browse.html">Browse Books</a>
-    <a href="how-it-works.html">How It Works</a>
-    <a href="heroes.html">Heroes</a>
-    <a href="about.html">Our Story</a>
-  </nav>
+    <a class="logo" href="index.html">BookLoop</a>
+
+    <button class="menu-toggle"
+        onclick="toggleMenu()"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="main-nav">
+        ☰
+    </button>
+
+    <nav id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse Books</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="heroes.html">Heroes</a>
+        <a href="about.html">Our Story</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="postage.html">Postage Guide</a>
+        <a href="#">Sign In</a>
+    </nav>
 </header>
 
 <section class="intro">
@@ -115,5 +156,11 @@ footer {
   Every book deserves another reader.
 </footer>
 
+<script>
+function toggleMenu() {
+    const nav = document.getElementById("main-nav");
+    nav.classList.toggle("open");
+}
+</script>
 </body>
 </html>
