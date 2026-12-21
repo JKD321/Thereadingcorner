@@ -123,6 +123,35 @@ footer {
     .hero h1 { font-size: 30px; }
     nav a { margin-left: 8px; }
 }
+
+    .menu-toggle {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        margin: 0;
+    }
+}
 </style>
 </head>
 
