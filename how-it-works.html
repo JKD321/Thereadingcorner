@@ -124,19 +124,64 @@ footer {
   header { justify-content: center; }
   nav { justify-content: center; }
 }
-</style>
+
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    header nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    header nav.open {
+        display: flex;
+    }
+}
+  </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">BookLoop</div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="browse.html">Browse Books</a>
-    <a href="how-it-works.html">How It Works</a>
-    <a href="heroes.html">Heroes</a>
-    <a href="about.html">Our Story</a>
-  </nav>
+    <div class="logo">BookLoop</div>
+
+    <button class="menu-toggle"
+        onclick="toggleMenu()"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="main-nav">
+        ☰
+    </button>
+
+    <nav id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse Books</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="heroes.html">Heroes</a>
+        <a href="about.html">Our Story</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="postage.html">Postage Guide</a>
+        <a href="#">Sign In</a>
+    </nav>
 </header>
 
 <section class="hero">
@@ -202,6 +247,17 @@ footer {
 <footer>
   BookLoop &copy; 2026. A community built around sharing books.
 </footer>
+<script>
+function toggleMenu() {
+    const nav = document.getElementById('main-nav');
+    const button = document.querySelector('.menu-toggle');
 
+    nav.classList.toggle('open');
+
+    const isOpen = nav.classList.contains('open');
+    button.setAttribute('aria-expanded', isOpen);
+}
+</script>
+  
 </body>
 </html>
