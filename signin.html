@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In | BookLoop</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: #f7f3e8;
+    color: #333333;
+}
+
+.logo {
+    display: block;
+    text-align: center;
+    padding: 25px 20px;
+    color: #811725;
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.intro {
+    text-align: center;
+    padding: 15px 20px 35px;
+}
+
+.intro h1 {
+    font-size: 30px;
+    color: #811725;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    font-size: 15px;
+}
+
+.signin-card {
+    background: #ffffff;
+    max-width: 420px;
+    margin: 25px auto 50px;
+    padding: 35px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+.signin-card h2 {
+    text-align: center;
+    color: #811725;
+    font-size: 22px;
+    margin-top: 0;
+}
+
+.signin-card p {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.signin-card label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.signin-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.signin-card button {
+    width: 100%;
+    background: #811725;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.signin-card button:hover {
+    background: #64111c;
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.signup-link a {
+    color: #811725;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+footer span {
+    color: #811725;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .signin-card {
+        margin: 20px;
+        padding: 28px 22px;
+    }
+
+    .intro h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a class="logo" href="index.html">BookLoop</a>
+
+<section class="intro">
+    <h1>Welcome Back</h1>
+    <p>Your next good book is waiting.</p>
+</section>
+
+<section class="signin-card">
+    <h2>Sign In to BookLoop</h2>
+    <p>Enter your account details below.</p>
+
+    <form>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username"
+        placeholder="Your username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+        placeholder="Your password" required>
+
+        <button type="submit">Sign In</button>
+    </form>
+
+    <div class="signup-link">
+        Not a member yet?
+        <a href="signup.html">Join BookLoop</a>
+    </div>
+</section>
+
+<footer>
+    <span>BookLoop</span> — Every book deserves another reader.
+</footer>
+
+</body>
+</html>
