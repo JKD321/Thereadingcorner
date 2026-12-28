@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join BookLoop</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background: #f7f1e7;
+            color: #333;
+        }
+
+        header {
+            background: #811725;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #f2c443;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .intro {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .intro h1 {
+            font-size: 38px;
+            color: #811725;
+        }
+
+        .intro p {
+            font-size: 18px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .intro h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="logo" href="index.html">BookLoop</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="browse.html">Browse Books</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="heroes.html">Heroes</a>
+            <a href="about.html">Our Story</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="postage.html">Postage Guide</a>
+        </nav>
+    </header>
+
+    <section class="intro">
+        <h1>Become Part of BookLoop</h1>
+        <p>Good books deserve another reader. Find yours here.</p>
+    </section>
+
+</body>
+</html>
